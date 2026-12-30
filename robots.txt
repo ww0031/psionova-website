@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://psionova.com/sitemap.xml
