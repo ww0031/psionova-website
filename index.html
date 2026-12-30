@@ -15,6 +15,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Psionova LLC",
+    "legalName": "Psionova LLC",
+    "url": "https://psionova.com",
+    "email": "contact@psionova.com",
+    "description": "Wisconsin cybersecurity consulting firm providing authorized penetration testing, security assessments, and ISO 27001 / SOC 2 compliance advisory.",
+    "foundingDate": "2026-11-26",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "9316 Tawny Acorn Dr",
+      "addressLocality": "Verona",
+      "addressRegion": "WI",
+      "postalCode": "53593",
+      "addressCountry": "US"
+    },
+    "areaServed": ["US", "APAC", "Worldwide"]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -31,9 +52,9 @@
       </a>
 
       <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
-        <a href="#services">Services</a>
+        <a href="/services.html">Services</a>
         <a href="#methodology">Methodology</a>
-        <a href="#clients">Clients</a>
+        <a href="/security.html">Security Policy</a>
         <a href="#about">Company</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -61,7 +82,7 @@
           </p>
           <div class="hero-cta-row">
             <a class="btn btn-primary" href="#contact">Request a Scope Review</a>
-            <a class="btn btn-secondary" href="#services">Inspect Practice Areas</a>
+            <a class="btn btn-secondary" href="/services.html">Services &amp; Sizing Matrix</a>
           </div>
           <div class="hero-standards">
             <span class="hero-standards-label">Reference Frameworks</span>
@@ -207,6 +228,11 @@
             </div>
           </article>
         </div>
+
+        <div style="margin-top:28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px">
+          <span style="font-size:14.5px;color:var(--ink-secondary)">Need full framework mappings and indicative engagement tiers?</span>
+          <a class="btn btn-secondary" href="/services.html">View Detailed Services &amp; Engagement Matrix</a>
+        </div>
       </div>
     </section>
 
@@ -280,22 +306,91 @@
         <div>
           <h2>Standard Engagement Deliverables</h2>
           <p class="section-intro" style="margin-top:14px">
-            Documentation is written to serve both the engineers fixing the issues and the executives or auditors reviewing compliance posture.
+            Documentation is written to serve both the engineers fixing the issues and the executives or auditors reviewing compliance posture. Inspect the standard report anatomy below.
           </p>
-          <ul class="clean-list">
-            <li>
-              <strong>Executive Summary &amp; Risk Overview</strong>
-              <span>Clear business-context summary of overall posture, systemic themes, and strategic security priorities.</span>
-            </li>
-            <li>
-              <strong>Technical Findings &amp; Proof of Concept</strong>
-              <span>Reproducible evidence, affected components, CVSS severity scoring, and framework references mapped to OWASP, ISO 27001, or SOC 2.</span>
-            </li>
-            <li>
-              <strong>Remediation Walkthrough &amp; Attestation</strong>
-              <span>Practical fix recommendations, post-remediation verification testing, and a clean Letter of Attestation confirming completed assessment scope.</span>
-            </li>
-          </ul>
+
+          <div class="deliverable-inspector">
+            <div class="tab-bar" role="tablist" aria-label="Deliverable report sections">
+              <button class="tab-btn" type="button" role="tab" id="tabExec" aria-selected="true" aria-controls="panelExec" data-tab-target="panelExec">Executive Briefing</button>
+              <button class="tab-btn" type="button" role="tab" id="tabTech" aria-selected="false" tabindex="-1" aria-controls="panelTech" data-tab-target="panelTech">Technical Finding</button>
+              <button class="tab-btn" type="button" role="tab" id="tabAttest" aria-selected="false" tabindex="-1" aria-controls="panelAttest" data-tab-target="panelAttest">Retest &amp; Attestation</button>
+            </div>
+
+            <div class="tab-panel" id="panelExec" role="tabpanel" aria-labelledby="tabExec">
+              <span class="sample-tag">Illustrative Report Outline</span>
+              <p style="margin:0;font-size:14.5px;color:var(--ink-secondary)">
+                Written for founders, engineering VPs, and external auditors to communicate overall security posture without obscuring systemic root causes.
+              </p>
+              <div class="spec-grid">
+                <div class="spec-cell">
+                  <div class="spec-cell-k">Scope &amp; Boundaries</div>
+                  <div class="spec-cell-v">Exact in-scope domains, API surfaces, test dates, and authorized test accounts.</div>
+                </div>
+                <div class="spec-cell">
+                  <div class="spec-cell-k">Severity Distribution</div>
+                  <div class="spec-cell-v">Count of Critical, High, Medium, Low, and Informational findings under CVSS v3.1.</div>
+                </div>
+                <div class="spec-cell">
+                  <div class="spec-cell-k">Root-Cause Themes</div>
+                  <div class="spec-cell-v">Architectural patterns (e.g., authorization middleware gaps or IAM over-scoping).</div>
+                </div>
+                <div class="spec-cell">
+                  <div class="spec-cell-k">Prioritized Action Plan</div>
+                  <div class="spec-cell-v">Sequenced immediate, 30-day, and 90-day engineering remediation milestones.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="panelTech" role="tabpanel" aria-labelledby="tabTech" hidden>
+              <span class="sample-tag">Illustrative Finding Schema</span>
+              <p style="margin:0;font-size:14.5px;color:var(--ink-secondary)">
+                Every confirmed issue includes self-contained reproduction steps so developers can validate and patch without back-and-forth guesswork.
+              </p>
+              <div class="spec-grid">
+                <div class="spec-cell">
+                  <div class="spec-cell-k">Identifier &amp; Reference</div>
+                  <div class="spec-cell-v">Finding ID, CVSS vector string, CWE classification, and OWASP / ISO 27001 mapping.</div>
+                </div>
+                <div class="spec-cell">
+                  <div class="spec-cell-k">Affected Component</div>
+                  <div class="spec-cell-v">Specific route, API parameter, cloud policy ARN, or service configuration path.</div>
+                </div>
+                <div class="spec-cell">
+                  <div class="spec-cell-k">Reproducible PoC</div>
+                  <div class="spec-cell-v">Sanitized HTTP requests, minimal payload trace, and observed response impact.</div>
+                </div>
+                <div class="spec-cell">
+                  <div class="spec-cell-k">Remediation Guidance</div>
+                  <div class="spec-cell-v">Concrete code-level or configuration fix with verification criteria for closure.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="panelAttest" role="tabpanel" aria-labelledby="tabAttest" hidden>
+              <span class="sample-tag">Illustrative Verification Output</span>
+              <p style="margin:0;font-size:14.5px;color:var(--ink-secondary)">
+                Following engineering patches, Psionova LLC verifies each fix and issues clean documentation suitable for customers and auditors.
+              </p>
+              <div class="spec-grid">
+                <div class="spec-cell">
+                  <div class="spec-cell-k">Remediation Status Log</div>
+                  <div class="spec-cell-v">Finding-by-finding retest status (Resolved, Partially Mitigated, or Risk Accepted).</div>
+                </div>
+                <div class="spec-cell">
+                  <div class="spec-cell-k">Letter of Attestation</div>
+                  <div class="spec-cell-v">Signed confirmation of assessment dates, methodology, and completion without exposing sensitive technical PoCs.</div>
+                </div>
+                <div class="spec-cell">
+                  <div class="spec-cell-k">Audit Mapping</div>
+                  <div class="spec-cell-v">Clean evidence references aligned with ISO/IEC 27001 and AICPA SOC 2 requests.</div>
+                </div>
+                <div class="spec-cell">
+                  <div class="spec-cell-k">Artifact Purge Notice</div>
+                  <div class="spec-cell-v">Confirmation of secure deletion of temporary engagement data per SOW terms.</div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -446,8 +541,9 @@
         <div>
           <div class="footer-col-title">Navigation &amp; Legal</div>
           <ul class="footer-links">
-            <li><a href="#services">Services</a></li>
+            <li><a href="/services.html">Services</a></li>
             <li><a href="#methodology">Methodology</a></li>
+            <li><a href="/security.html">Security Policy</a></li>
             <li><a href="#about">Company</a></li>
             <li><a href="/privacy.html">Privacy Policy</a></li>
             <li><a href="/terms.html">Terms of Engagement</a></li>

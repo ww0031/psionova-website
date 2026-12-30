@@ -17,6 +17,37 @@
     });
   }
 
+  // Deliverable structure inspector tabs (accessible WAI-ARIA tab pattern)
+  const tabBtns = [...document.querySelectorAll('[role="tab"][data-tab-target]')];
+  if (tabBtns.length) {
+    const activateTab = (btn) => {
+      const targetId = btn.getAttribute('data-tab-target');
+      tabBtns.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+        b.tabIndex = active ? 0 : -1;
+        const pid = b.getAttribute('data-tab-target');
+        const panel = pid ? document.getElementById(pid) : null;
+        if (panel) panel.hidden = !active;
+      });
+      if (targetId) {
+        const activePanel = document.getElementById(targetId);
+        if (activePanel) activePanel.hidden = false;
+      }
+    };
+    tabBtns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => activateTab(btn));
+      btn.addEventListener('keydown', (ev) => {
+        if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
+          ev.preventDefault();
+          const next = tabBtns[(idx + (ev.key === 'ArrowRight' ? 1 : tabBtns.length - 1)) % tabBtns.length];
+          activateTab(next);
+          next.focus();
+        }
+      });
+    });
+  }
+
   // Scope brief generator & mailto builder
   const form = document.getElementById('scopeBriefForm');
   const copyBtn = document.getElementById('btnCopyBrief');
